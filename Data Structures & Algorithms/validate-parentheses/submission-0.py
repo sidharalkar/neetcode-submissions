@@ -1,0 +1,21 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        stack = []
+        hashmap = {')' : '(', '}' : '{', ']' : '['}
+
+        if len(s) % 2 != 0:
+            return False
+
+        for char in s:                  #([{}])
+            if char in hashmap:         #)({}
+                if not stack:
+                    return False
+                elif stack[-1] == hashmap[char]:
+                    stack.pop()
+                else:
+                    return False
+            else:
+                stack.append(char)
+        
+        return True if not stack else False
+            
